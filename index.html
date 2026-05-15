@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pathophysiology 2S Grade Portal</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: "Segoe UI", sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  }
+
+  .card{
+    width:420px;
+    padding:30px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+    text-align:center;
+    color:white;
+  }
+
+  .banner{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:2px;
+    padding:12px;
+    border-radius:12px;
+    background: rgba(255,255,255,0.2);
+    margin-bottom:10px;
+  }
+
+  .sub{
+    font-size:14px;
+    opacity:0.9;
+    margin-bottom:20px;
+  }
+
+  input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+    margin-bottom:12px;
+  }
+
+  button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background: #00c6ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+  }
+
+  button:hover{
+    background:#0072ff;
+  }
+
+  .result{
+    margin-top:18px;
+    font-size:18px;
+    font-weight:bold;
+  }
+
+  .error{
+    color:#ffb3b3;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="banner">PATHOPHYSIOLOGY 2S</div>
+  <div class="sub">Grade Lookup System</div>
+
+  <input type="text" id="searchInput" placeholder="Enter your codename">
+  <button onclick="searchGrade()">Search</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const grades = {
+  "MELISSA": 85,
+  "Nico Robin": 89,
+  "Saxi": 89,
+  "moana": 88,
+  "akiexie": 89,
+  "Ysabelle": 88,
+  "Rigor": 86,
+  "ayescandyy": 89,
+  "jinju": 88,
+  "Icezyl Winter Frost": 91,
+  "msc": 91,
+  "Sky": 88,
+  "134340": 93,
+  "MAF": 87,
+  "Moon": 88,
+  "Eirlyss": 89,
+  "tenten": 86,
+  "Adamus": 87,
+  "NightPulse": 89,
+  "16°C": 89,
+  "SIOPAO": 91,
+  "Valentina": 89,
+  "Kat": 93,
+  "Yagitt": 89,
+  "Pogi ako lang": 88,
+  "Lucky me": 88,
+  "Kulot_bungs": 91,
+  "BABYJEAN": 90,
+  "kitty": 93,
+  "Alyza": 88,
+  "Hannah": 89,
+  "Angelica": 86,
+  "Genelye": 90,
+  "Alexa": 91,
+  "Arby": 90
+};
+
+function searchGrade(){
+  const input = document.getElementById("searchInput").value.trim();
+  const result = document.getElementById("result");
+
+  if(grades[input] !== undefined){
+    result.textContent = "Your Grade: " + grades[input];
+    result.classList.remove("error");
+  } else {
+    result.textContent = "Codename not found.";
+    result.classList.add("error");
+  }
+}
+</script>
+
+</body>
+</html>
